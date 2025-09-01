@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Escolar — Angola (MED)</title>
+<style>
+  :root{
+    --bg:#0b1220; --fg:#e5e7eb; --muted:#9ca3af;
+    --card:#0f172a; --line:#1f2937;
+    --brand:#22c55e; --brand2:#16a34a; --accent:#38bdf8;
+    --danger:#ef4444; --ok:#22c55e; --warn:#f59e0b;
+    --blue:#2563eb; --red:#dc2626;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:Inter, system-ui, Segoe UI, Roboto, Arial, sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  .hidden{display:none!important}
+  .container{max-width:1200px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:16px;margin:14px 0}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .right{margin-left:auto}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:900px){.grid-3,.grid-4{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+  label{font-size:12px;color:var(--muted);display:block;margin:6px 0 6px}
+  input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #273449;background:#0b1020;color:var(--fg)}
+  textarea{min-height:120px}
+  .btn{background:var(--brand);color:#04101b;border:0;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+  .btn.ghost{background:#111827;color:#d1d5db;border:1px solid #223148}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.danger{background:var(--danger);color:#fff}
+  .btn.warn{background:var(--warn);color:#111}
+  .badge{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:#0b243a;color:#9ed2ff;border:1px solid #163650;font-size:12px}
+  header.app{position:sticky;top:0;z-index:50;background:#0b1426;border-bottom:1px solid #16233a}
+  .head-wrap{max-width:1200px;margin:0 auto;padding:10px 16px;text-align:center}
+  .govline{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .govline img{height:54px;object-fit:contain;border-radius:8px}
+  .govline h4{margin:0;font-weight:700;letter-spacing:.2px}
+  .school-name{margin:6px 0 0;font-size:24px;color:#f43f5e;font-weight:900;text-transform:uppercase}
+  .year{color:var(--muted);font-size:14px}
+  nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+  nav.tabs button{background:#12223a;color:#dbeafe;border:1px solid #19314f;border-radius:12px;padding:10px 14px;cursor:pointer}
+  nav.tabs button.active{box-shadow:0 0 0 3px rgba(56,189,248,.3)}
+  table{width:100%;border-collapse:collapse}
+  th,td{border:1px solid #20314d;padding:8px;text-align:center;font-size:14px}
+  th{background:#0d1a2a}
+  .pos{color:#60a5fa;font-weight:800}
+  .neg{color:#ef4444;font-weight:800}
+  .sig-area{margin-top:100px;display:flex;justify-content:space-around;gap:18px}
+  .sig{text-align:center;min-width:200px}
+  .sig .line{border-top:1px solid #3b82f6;margin-top:70px;padding-top:6px}
+  .muted{color:var(--muted)}
+  /* Login hero */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(56,189,248,.12), transparent),
+    radial-gradient(1000px 800px at 90% 10%, rgba(34,197,94,.12), transparent),
+    linear-gradient(180deg, #071325 0%, #0a0f1d 100%);
+  }
+  .login-card{max-width:980px;width:100%;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;padding:18px}
+  @media(max-width:900px){.login-card{grid-template-columns:1fr}}
+  .hero-left{background:#0b1528;border:1px solid #183356;border-radius:18px;padding:20px;position:relative;overflow:hidden}
+  .hero-left .banner{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.15}
+  .hero-left .overlay{position:relative}
+  .hero-left h1{margin:8px 0 4px;font-size:36px;letter-spacing:.3px}
+  .hero-left h2{margin:0;font-size:20px;color:#cbd5e1}
+  .hero-left .med{font-size:48px;font-weight:900;letter-spacing:.6px;color:#93c5fd;text-shadow:0 6px 40px rgba(56,189,248,.4)}
+  .hero-right{background:#0b1528;border:1px solid #183356;border-radius:18px;padding:20px}
+  .tabs-login{display:flex;gap:8px;margin-bottom:12px}
+  .tabs-login button{flex:1}
+  .support{margin-top:12px;font-size:14px}
+  .whats{display:inline-flex;gap:6px;align-items:center}
+  .whats svg{width:18px;height:18px}
+  /* Print specifics */
+  @media print{ header.app, .no-print{display:none!important} body{background:#fff} .card{box-shadow:none;border:0} }
+  @page pautaA3{ size:A3 portrait; margin:8mm }
+  .a3-scope.print-a3{page:pautaA3}
+
+  .net-badge{display:inline-flex;gap:6px;align-items:center;padding:.25rem .6rem;border:1px solid #2a3f5f;border-radius:999px;background:#0b243a;color:#9ed2ff;font-size:12px}
+
+</style>
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<header class="app hidden" id="mainHeader">
+  <div class="head-wrap">
+    <div class="govline">
+      <img id="logoRep" alt="República de Angola" src="" onerror="this.classList.add('hidden')">
+      <div>
+        <h4>Governo de Angola</h4>
+        <h4>Ministério da Educação (MED)</h4>
+        <h4>Gabinete Provincial da Educação</h4>
+      </div>
+      <img id="logoInst" alt="Instituição" src="" onerror="this.classList.add('hidden')">
+    </div>
+    <div class="school-name" id="schoolName">Nome da Escola</div>
+    <div class="row" style="justify-content:center;gap:10px;padding:4px 0">
+      <span id="netBadge" class="net-badge">Estado: <b>online</b></span>
+    </div>
+
+    <div class="year" id="yearLbl">Ano Académico: 2025/2026</div>
+  </div>
+</header>
+
+<div id="loginView" class="hero">
+  <div class="login-card container">
+    <div class="hero-left">
+      <div class="banner" id="loginBanner"></div>
+      <div class="overlay">
+        <div class="badge">República de Angola</div>
+        <div class="med">Ministério da Educação</div>
+        <h1>Portal Académico</h1>
+        <h2>Gestão de Pautas, Boletins, Certificados e Pagamentos</h2>
+        <div class="support">
+          <span class="muted">Suporte:</span>
+          <span class="whats">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.77 11.77 0 0 0 12.06 0C5.4 0 .01 5.4 0 12.06 0 14.2.56 16.3 1.6 18.14L0 24l5.99-1.57a12.02 12.02 0 0 0 6.07 1.61h.01c6.66 0 12.05-5.4 12.06-12.06a11.98 11.98 0 0 0-3.61-8.5ZM12.07 22a9.98 9.98 0 0 1-5.08-1.4l-.36-.21-3.55.93.95-3.46-.24-.36A10.03 10.03 0 1 1 22.1 12 10.02 10.02 0 0 1 12.07 22Zm5.49-7.7c-.3-.15-1.79-.88-2.07-.98-.28-.1-.48-.14-.67.15-.2.3-.77.98-.95 1.18-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.46-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.5-.5-.67-.51h-.57c-.2 0-.52.07-.79.38-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.2 5.08 4.48.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.79-.73 2.04-1.43.25-.7.25-1.3.17-1.43-.08-.13-.28-.2-.58-.34Z"/></svg>
+            <a id="suporteWhats" target="_blank" rel="noopener">WhatsApp</a>
+          </span>
+          <span>·</span>
+          <a id="suporteEmail" href="#" target="_blank" rel="noopener">E-mail</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="tabs-login">
+        <button class="tab" onclick="quickAdminLogin()">Entrar como Admin</button>
+
+        <button class="btn ghost" id="tabLoginBtn">Entrar</button>
+        <button class="btn ghost" id="tabRegAlunoBtn">Criar conta (Aluno)</button>
+        <button class="btn ghost" id="tabRegProfBtn">Criar conta (Docente)</button>
+      </div>
+      <div id="loginForms"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn warn" onclick="hardReset()">Restaurar Sistema</button>
+        <button class="btn ghost right" onclick="prefillAdmin()">Preencher admin/admin</button>
+      </div>
+      <p class="muted" style="margin-top:6px">Dica: primeiro acesso use <b>Utilizador: admin</b> e <b>Senha: admin</b>. Depois crie contas de Aluno/Docente.</p>
+
+    </div>
+  </div>
+</div>
+
+<main class="container hidden" id="appMain">
+  <nav class="tabs no-print" id="menu"></nav>
+  <div id="views"></div>
+</main>
+
+<script>
+/*================== DADOS (LocalStorage) ==================*/
+const STORAGE_KEY="sge_med_v3";
+const PASS_MIN=10, ACADEMIC_DEFAULT="2025/2026";
+const TWO_DAYS_MS = 2*24*60*60*1000;
+
+const db = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+  configs:{
+    escola:{ nome:"Escola Secundária Modelo", logoRepublic:"", logoInstitution:"", banner:"" },
+    contato:{ whatsapp:"244900000000", email:"escola@exemplo.ao" },
+    aprovacao:{ minimo:PASS_MIN },
+    academicYear: ACADEMIC_DEFAULT
+  },
+  auth:{
+    current:null,
+    users:[ /* {user, pass, role:'admin'|'prof'|'aluno', idAluno?, disciplinas?[]} */ ]
+  },
+  users:{ students:[], teachers:[] },
+  disciplinas:[], // {id, nome, plano:texto}
+  turmas:["9ª A"],
+  notas:{ /* key stId_discId : {MT1,MT2,MT3,media,sit,updatedAt,lockAfter} */ },
+  unlockRequests:[], // {id, key, profUser, motivo, approved:false}
+  pagamentos:[], // {idRec, idAluno, meses, tid, data, multa, saldo, tes, logo}
+  certificadoPedidos:[], // {idAluno,status:'pendente'|'pronto', data}
+};
+
+function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+
+/*================== UTILS ==================*/
+function $(sel){ return document.querySelector(sel); }
+function $id(id){ return document.getElementById(id); }
+function uid(){ return Math.random().toString(36).slice(2,10); }
+function isNumber(v){ return v!=="" && !isNaN(parseFloat(v)); }
+function roundMedia(v){ if(!isNumber(v)) return ""; return Math.round(+v); }
+function ensureNota(stId, dId){
+  const k=\`\${stId}_\${dId}\`;
+  if(!db.notas[k]) db.notas[k]={MT1:"",MT2:"",MT3:"",media:"",sit:"Em curso",updatedAt:0,lockAfter:0};
+  return db.notas[k];
+}
+function calcSit(g){
+  if(!(isNumber(g.MT1)&&isNumber(g.MT2)&&isNumber(g.MT3))) return "Em curso";
+  const m=roundMedia((+g.MT1 + +g.MT2 + +g.MT3)/3);
+  return m>=db.configs.aprovacao.minimo ? "Aprovado" : "Reprovado";
+}
+function recalc(stId,dId){
+  const g = ensureNota(stId,dId);
+  if(isNumber(g.MT1)&&isNumber(g.MT2)&&isNumber(g.MT3)){
+    g.media = roundMedia((+g.MT1 + +g.MT2 + +g.MT3)/3);
+  } else g.media="";
+  g.sit = calcSit(g);
+}
+function noteClass(v){ if(!isNumber(v)) return ""; return (+v)>=db.configs.aprovacao.minimo?"pos":"neg"; }
+function now(){ return Date.now(); }
+
+/*================== LOGIN UI ==================*/
+function paintLogin(){
+  // preencher suporte e banner
+  const wa = db.configs.contato.whatsapp || "";
+  const email = db.configs.contato.email || "";
+  const banner = db.configs.escola.banner || "";
+  if(wa){
+    const link = wa.replace(/\\D/g,"");
+    $id("suporteWhats").href = "https://wa.me/"+link;
+  } else { $id("suporteWhats").removeAttribute("href"); }
+  if(email){
+    $id("suporteEmail").href = "mailto:"+email;
+  } else { $id("suporteEmail").removeAttribute("href"); }
+  if(banner){
+    $id("loginBanner").style.backgroundImage = \`url('\${banner}')\`;
+  } else {
+    // fallback gradiente
+    $id("loginBanner").style.backgroundImage = "linear-gradient(120deg, rgba(34,197,94,.18), rgba(56,189,248,.18))";
+  }
+
+  // Abas do login
+  $("#tabLoginBtn").onclick = renderLoginForm;
+  $("#tabRegAlunoBtn").onclick = renderRegAlunoForm;
+  $("#tabRegProfBtn").onclick = renderRegProfForm;
+  renderLoginForm();
+}
+function renderLoginForm(){
+  $("#loginForms").innerHTML = \`<label>Utilizador</label><input id="lgUser">
+    <label>Palavra-passe</label><input id="lgPass" type="password">
+    <div class="row"><button class="btn primary" onclick="doLogin()">Entrar</button>
+    <button class="btn ghost" onclick="openRecover()">Recuperar senha</button></div>\`;
+}
+function renderRegAlunoForm(){
+  $("#loginForms").innerHTML = \`<label>ID do Estudante (deve existir)</label><input id="raId">
+    <label>Utilizador</label><input id="raUser">
+    <label>Palavra-passe</label><input id="raPass" type="password">
+    <div class="row"><button class="btn" onclick="doRegisterAluno()">Criar conta (Aluno)</button></div>\`;
+}
+function renderRegProfForm(){
+  $("#loginForms").innerHTML = \`<label>Nome do Docente</label><input id="rpNome">
+    <label>Utilizador</label><input id="rpUser">
+    <label>Palavra-passe</label><input id="rpPass" type="password">
+    <div class="row"><button class="btn" onclick="doRegisterProf()">Criar conta (Docente)</button></div>\`;
+}
+function openRecover(){
+  $("#loginForms").innerHTML = \`<label>Utilizador</label><input id="rcUser">
+    <label>Nova senha</label><input id="rcPass" type="password">
+    <div class="row"><button class="btn" onclick="doRecover()">Atualizar senha</button></div>\`;
+}
+
+function doLogin(){
+  const u=$id("lgUser").value.trim(), p=$id("lgPass").value.trim();
+  const acc=db.auth.users.find(x=>x.user===u && x.pass===p);
+  if(!acc) return alert("Credenciais inválidas.");
+  db.auth.current = { user:acc.user, role:acc.role, idAluno:acc.idAluno||null };
+  save(); enterApp();
+}
+function doRecover(){
+  const u=$id("rcUser").value.trim(), p=$id("rcPass").value.trim();
+  const acc=db.auth.users.find(x=>x.user===u); if(!acc) return alert("Utilizador não encontrado.");
+  if(!p) return alert("Informe a nova senha.");
+  acc.pass=p; save(); alert("Senha atualizada."); renderLoginForm();
+}
+function doRegisterAluno(){
+  const id=$id("raId").value.trim(), user=$id("raUser").value.trim(), pass=$id("raPass").value.trim();
+  if(!id||!user||!pass) return alert("Preencha todos os campos.");
+  const st=db.users.students.find(s=>s.id===id); if(!st) return alert("Estudante não existe. Registe o estudante em Matrículas.");
+  if(db.auth.users.find(x=>x.user===user)) return alert("Utilizador já existe.");
+  db.auth.users.push({user, pass, role:"aluno", idAluno:id}); save(); alert("Conta criada.");
+  renderLoginForm();
+}
+function doRegisterProf(){
+  const nome=$id("rpNome").value.trim(), user=$id("rpUser").value.trim(), pass=$id("rpPass").value.trim();
+  if(!nome||!user||!pass) return alert("Preencha todos os campos.");
+  if(db.auth.users.find(x=>x.user===user)) return alert("Utilizador já existe.");
+  db.users.teachers.push({id:uid(), nome, user});
+  db.auth.users.push({user, pass, role:"prof"}); save(); alert("Conta de docente criada.");
+  renderLoginForm();
+}
+
+/*================== APP SHELL ==================*/
+const TABS_ADMIN = ["Dashboard","Matrículas","Disciplinas","Mini Pauta","Pauta Geral","Boletim","Pagamentos","Certificados","Histórico","Configurações","Pedidos"];
+const TABS_PROF  = ["Lançar Notas","Plano de Aula","Pauta Geral","Boletim","Pedidos"];
+const TABS_ALUNO = ["Minhas Notas","Minhas Dívidas","Certificados"];
+
+function buildMenu(){
+  const role = db.auth.current?.role;
+  let tabs=[];
+  if(role==="admin") tabs=TABS_ADMIN;
+  else if(role==="prof") tabs=TABS_PROF;
+  else if(role==="aluno") tabs=TABS_ALUNO;
+  $("#menu").innerHTML = tabs.map(t=>\`<button class="\${t===tabs[0]?'active':''}" onclick="openTab('\${t}')">\${t}</button>\`).join("");
+}
+function setActive(tab){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.remove("active"));
+  const btn=[...document.querySelectorAll("nav.tabs button")].find(x=>x.textContent===tab);
+  if(btn) btn.classList.add("active");
+}
+
+function enterApp(){
+  // mostra header e main, oculta login
+  $("#loginView").classList.add("hidden");
+  $("#mainHeader").classList.remove("hidden");
+  $("#appMain").classList.remove("hidden");
+  paintHeader();
+  buildMenu();
+  // primeira aba por perfil
+  const role=db.auth.current.role;
+  if(role==="admin") openTab("Dashboard");
+  if(role==="prof") openTab("Lançar Notas");
+  if(role==="aluno") openTab("Minhas Notas");
+}
+function logout(){
+  db.auth.current=null; save();
+  $("#mainHeader").classList.add("hidden");
+  $("#appMain").classList.add("hidden");
+  $("#loginView").classList.remove("hidden");
+  paintLogin();
+}
+
+/*================== CABEÇALHO ==================*/
+function paintHeader(){
+  $id("schoolName").textContent = db.configs.escola.nome || "Nome da Escola";
+  $id("logoRep").src = db.configs.escola.logoRepublic || "";
+  $id("logoInst").src = db.configs.escola.logoInstitution || "";
+  $id("yearLbl").textContent = "Ano Académico: " + (db.configs.academicYear || ACADEMIC_DEFAULT);
+}
+
+/*================== PÁGINAS (ADMIN) ==================*/
+function renderDashboard(){
+  const aprov = computeStats().aprovados;
+  const honra = computeStats().honra;
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Dashboard</h2><span class="right"><button class="btn ghost" onclick="logout()">Terminar Sessão</button></span></div>
+    <div class="grid-3">
+      <div class="card"><h3>Total de Estudantes</h3><div style="font-size:36px;font-weight:900">\${db.users.students.length}</div></div>
+      <div class="card"><h3>Aprovados (com MT1/MT2/MT3)</h3><div style="font-size:36px;font-weight:900">\${aprov}</div></div>
+      <div class="card"><h3>Quadro de Honra (≥14)</h3><div style="font-size:36px;font-weight:900">\${honra}</div></div>
+    </div>
+  </div>\`;
+}
+function computeStats(){
+  let aprov=0, honra=0;
+  db.users.students.forEach(st=>{
+    let medias=[];
+    db.disciplinas.forEach(d=>{
+      const g=ensureNota(st.id,d.id);
+      if(isNumber(g.MT1)&&isNumber(g.MT2)&&isNumber(g.MT3)){
+        medias.push(roundMedia((+g.MT1 + +g.MT2 + +g.MT3)/3));
+      }
+    });
+    if(medias.length){
+      const avg = medias.reduce((a,c)=>a+c,0)/medias.length;
+      if(roundMedia(avg)>=db.configs.aprovacao.minimo) aprov++;
+      if(avg>=14) honra++;
+    }
+  });
+  return {aprovados:aprov, honra};
+}
+
+function renderMatriculas(){
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Matrículas</h2></div>
+    <div class="grid-3">
+      <div><label>Nome</label><input id="stNome"></div>
+      <div><label>ID</label><input id="stId"></div>
+      <div><label>Turma</label><input id="stTurma" placeholder="ex.: 9ª A"></div>
+    </div>
+    <div class="row"><button class="btn" onclick="saveStudent()">Guardar</button>
+      <button class="btn ghost" onclick="clearStudentForm()">Limpar</button></div>
+    <table><thead><tr><th>Nome</th><th>ID</th><th>Turma</th><th>Ações</th></tr></thead>
+      <tbody>\${db.users.students.map((s,i)=>\`<tr><td>\${s.nome}</td><td>\${s.id}</td><td>\${s.turma||""}</td>
+        <td><button class="btn ghost" onclick="editStudent(\${i})">Editar</button>
+            <button class="btn danger" onclick="delStudent(\${i})">Excluir</button></td></tr>\`).join("")}</tbody></table>
+  </div>\`;
+}
+function saveStudent(){
+  const nome=$id("stNome").value.trim(), id=$id("stId").value.trim(), turma=$id("stTurma").value.trim();
+  if(!nome||!id) return alert("Preencha nome e ID.");
+  if(db.users.students.find(s=>s.id===id)) return alert("ID já existe.");
+  db.users.students.push({nome,id,turma}); save(); renderMatriculas();
+}
+function clearStudentForm(){ ["stNome","stId","stTurma"].forEach(k=>$id(k).value=""); }
+function editStudent(i){
+  const s=db.users.students[i];
+  $id("stNome").value=s.nome; $id("stId").value=s.id; $id("stTurma").value=s.turma||"";
+  db.users.students.splice(i,1); save(); renderMatriculas();
+}
+function delStudent(i){
+  const s=db.users.students[i];
+  if(!confirm("Excluir "+s.nome+"?")) return;
+  Object.keys(db.notas).forEach(k=>{ if(k.startsWith(s.id+"_")) delete db.notas[k]; });
+  db.users.students.splice(i,1); save(); renderMatriculas();
+}
+
+function renderDisciplinas(){
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Disciplinas</h2></div>
+    <div class="grid-3">
+      <div><label>Nome</label><input id="discNome"></div>
+      <div class="grid-2"><div class="col"><label>Plano (resumo)</label><textarea id="discPlano"></textarea></div></div>
+      <div><label>&nbsp;</label><button class="btn" onclick="addDisc()">Adicionar</button></div>
+    </div>
+    <table><thead><tr><th>Disciplina</th><th>Plano</th><th>Ações</th></tr></thead>
+      <tbody>\${db.disciplinas.map((d,i)=>\`<tr><td>\${d.nome}</td><td style="text-align:left">\${d.plano||""}</td>
+        <td><button class="btn danger" onclick="delDisc(\${i})">Excluir</button></td></tr>\`).join("")}</tbody></table>
+  </div>\`;
+}
+function addDisc(){
+  const nome=$id("discNome").value.trim(), plano=$id("discPlano").value.trim();
+  if(!nome) return alert("Informe o nome.");
+  db.disciplinas.push({id:uid(), nome, plano}); save(); renderDisciplinas();
+}
+function delDisc(i){
+  const d=db.disciplinas[i];
+  if(!confirm("Excluir "+d.nome+"?")) return;
+  Object.keys(db.notas).forEach(k=>{ if(k.endsWith("_"+d.id)) delete db.notas[k]; });
+  db.disciplinas.splice(i,1); save(); renderDisciplinas();
+}
+
+function renderMini(){
+  const termSel = \`<select id="miniTerm"><option value="MT1">1º Tri</option><option value="MT2">2º Tri</option><option value="MT3">3º Tri</option></select>\`;
+  let table=\`<table><thead><tr><th>Estudante</th>\${db.disciplinas.map(d=>\`<th>\${d.nome}</th>\`).join("")}</tr></thead><tbody>\`;
+  db.users.students.forEach(st=>{
+    table+=\`<tr><td style="text-align:left">\${st.nome}</td>\`;
+    db.disciplinas.forEach(d=>{
+      const g=ensureNota(st.id,d.id); const term=$id("miniTerm")?$id("miniTerm").value:"MT1";
+      const v=g[term]||"";
+      table+=\`<td><input style="width:64px" value="\${v}" oninput="miniInput('\${st.id}','\${d.id}',this.value)"></td>\`;
+    });
+    table+=\`</tr>\`;
+  });
+  table+=\`</tbody></table>\`;
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Mini Pauta</h2><span class="right">Trimestre: \${termSel}</span></div>
+    <div id="miniTable">\${table}</div>
+    <div class="sig-area"><div class="sig"><div class="line">Subdiretor Pedagógico</div></div><div class="sig"><div class="line">Professor</div></div></div>
+  </div>\`;
+  $id("miniTerm").addEventListener("change", ()=>renderMini());
+}
+function miniInput(stId, dId, val){
+  const term=$id("miniTerm").value;
+  const g=ensureNota(stId,dId);
+  g[term]=val.trim();
+  g.updatedAt=now(); g.lockAfter=g.updatedAt+TWO_DAYS_MS;
+  recalc(stId,dId); save();
+}
+
+function renderGeral(){
+  let t=\`<div class="a3-scope" id="pautaScope"><table>
+    <thead><tr><th rowspan="2">Estudante</th>\${db.disciplinas.map(d=>\`<th colspan="4">\${d.nome}</th>\`).join("")}</tr>
+    <tr>\${db.disciplinas.map(d=>\`<th>MT1</th><th>MT2</th><th>MT3</th><th>Média</th>\`).join("")}</tr></thead><tbody>\`;
+  db.users.students.forEach(st=>{
+    t+=\`<tr><td style="text-align:left">\${st.nome}</td>\`;
+    db.disciplinas.forEach(d=>{
+      const g=ensureNota(st.id,d.id);
+      t+=["MT1","MT2","MT3"].map(k=>\`<td class="\${noteClass(g[k])}">\${g[k]!==""?g[k]:""}</td>\`).join("");
+      t+=\`<td class="\${noteClass(g.media)}">\${g.media!==""?g.media:""}</td>\`;
+    });
+    t+=\`</tr>\`;
+  });
+  t+=\`</tbody></table>
+    <div class="sig-area"><div class="sig"><div class="line">Subdiretor</div></div><div class="sig"><div class="line">Diretor</div></div><div class="sig"><div class="line">Professores</div></div></div>
+  </div>\`;
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Pauta Geral</h2><span class="right"><button class="btn ghost" onclick="printPautaA3()">Imprimir A3</button></span></div>\${t}
+  </div>\`;
+}
+function printPautaA3(){
+  const sc=$("#pautaScope"); sc.classList.add("print-a3"); window.print(); setTimeout(()=>sc.classList.remove("print-a3"),400);
+}
+
+function renderBoletim(){
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Boletim</h2><span class="right"><input id="bolId" placeholder="ID do estudante"><button class="btn" onclick="loadBoletim()">Gerar</button><button class="btn ghost" onclick="window.print()">Imprimir</button></span></div>
+    <div id="bolOut"></div>
+  </div>\`;
+}
+function loadBoletim(){
+  const id=$id("bolId").value.trim(); const st=db.users.students.find(s=>s.id===id);
+  if(!st) return alert("Estudante não encontrado.");
+  let html=\`<div class="card"><h3>\${st.nome} <span class="muted">(\${st.id})</span></h3>
+    <table><thead><tr><th>Disciplina</th><th>MT1</th><th>MT2</th><th>MT3</th><th>Média</th><th>Situação</th></tr></thead><tbody>\`;
+  db.disciplinas.forEach(d=>{
+    const g=ensureNota(st.id,d.id);
+    html+=\`<tr><td style="text-align:left">\${d.nome}</td>
+      <td class="\${noteClass(g.MT1)}">\${g.MT1}</td>
+      <td class="\${noteClass(g.MT2)}">\${g.MT2}</td>
+      <td class="\${noteClass(g.MT3)}">\${g.MT3}</td>
+      <td class="\${noteClass(g.media)}">\${g.media}</td>
+      <td>\${g.sit}</td></tr>\`;
+  });
+  html+=\`</tbody></table><div class="sig-area"><div class="sig"><div class="line">Subdiretor</div></div><div class="sig"><div class="line">Diretor</div></div></div></div>\`;
+  $id("bolOut").innerHTML=html;
+}
+
+function renderPagamentos(){
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Pagamentos</h2></div>
+    <div class="grid-3">
+      <div><label>ID Estudante</label><input id="pgId"></div>
+      <div><label>Meses pagos (Jan;Fev;...)</label><input id="pgMeses"></div>
+      <div><label>ID Transação</label><input id="pgTid"></div>
+      <div><label>Data 1º Pagamento</label><input id="pgData" type="date"></div>
+      <div><label>Multa</label><input id="pgMulta" type="number" step="0.01" value="0"></div>
+      <div><label>Saldo anterior</label><input id="pgSaldo" type="number" step="0.01" value="0"></div>
+      <div><label>Tesoureiro (nome)</label><input id="pgTes"></div>
+      <div><label>Logo (URL) na fatura</label><input id="pgLogo"></div>
+    </div>
+    <div class="row"><button class="btn" onclick="savePagamento()">Guardar</button><button class="btn ghost" onclick="renderListaPag()">Ver Registos</button></div>
+    <div id="pgOut"></div>
+  </div>\`;
+}
+function savePagamento(){
+  const id=$id("pgId").value.trim(), meses=$id("pgMeses").value.trim(), tid=$id("pgTid").value.trim();
+  const data=$id("pgData").value || new Date().toISOString().slice(0,10);
+  const multa=parseFloat($id("pgMulta").value||"0"), saldo=parseFloat($id("pgSaldo").value||"0");
+  const tes=$id("pgTes").value.trim(), logo=$id("pgLogo").value.trim();
+  if(!id||!meses||!tid) return alert("Preencha ID, meses, transação.");
+  const reg={idRec:uid(), idAluno:id, meses, tid, data, multa, saldo, tes, logo};
+  db.pagamentos.push(reg); save(); renderFatura(reg.idRec);
+}
+function renderListaPag(){
+  $id("pgOut").innerHTML = \`<table><thead><tr><th>ID Recibo</th><th>Aluno</th><th>Meses</th><th>Transação</th><th>Data</th><th></th></tr></thead><tbody>
+    \${db.pagamentos.map(p=>{
+      const st=db.users.students.find(s=>s.id===p.idAluno);
+      return \`<tr><td>\${p.idRec}</td><td>\${st?st.nome:p.idAluno}</td><td>\${p.meses}</td><td>\${p.tid}</td><td>\${p.data}</td>
+      <td><button class="btn ghost" onclick="renderFatura('\${p.idRec}')">Imprimir</button></td></tr>\`;
+    }).join("")}</tbody></table>\`;
+}
+function renderFatura(idRec){
+  const p=db.pagamentos.find(x=>x.idRec===idRec); if(!p) return;
+  const st=db.users.students.find(s=>s.id===p.idAluno);
+  const meses=p.meses.split(";").map(m=>m.trim()).filter(Boolean);
+  const html=\`<div class="card"><div class="row"><h3>Fatura / Recibo</h3><span class="right"><button class="btn ghost no-print" onclick="window.print()">Imprimir</button></span></div>
+    <div class="center">\${p.logo?\`<img src="\${p.logo}" style="height:60px">\`:""}</div>
+    <div class="grid-3">
+      <div><b>Estudante:</b> \${st?st.nome:"(não registado)"} (\${p.idAluno})</div>
+      <div><b>Meses:</b> \${meses.join(", ")}</div>
+      <div><b>Transação:</b> \${p.tid}</div>
+      <div><b>Data 1º Pagamento:</b> \${p.data}</div>
+      <div><b>Multas:</b> \${p.multa.toFixed(2)}</div>
+      <div><b>Saldo anterior:</b> \${p.saldo.toFixed(2)}</div>
+    </div>
+    <div class="sig-area"><div class="sig"><div class="line">\${p.tes||"Tesoureiro"}</div></div></div></div>\`;
+  $id("pgOut").innerHTML=html;
+}
+
+/* Pedidos: desbloqueio de notas + certificados */
+function renderPedidos(){
+  const reqs = db.unlockRequests.filter(r=>!r.approved);
+  const certs = db.certificadoPedidos;
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Pedidos</h2></div>
+    <h3>Desbloqueio de Nota (após 2 dias)</h3>
+    <table><thead><tr><th>ID</th><th>Chave</th><th>Professor</th><th>Motivo</th><th>Ações</th></tr></thead><tbody>
+      \${reqs.length? reqs.map(r=>\`<tr><td>\${r.id}</td><td>\${r.key}</td><td>\${r.profUser}</td><td>\${r.motivo}</td>
+        <td><button class="btn" onclick="approveUnlock('\${r.id}')">Aprovar</button></td></tr>\`).join("") : \`<tr><td colspan="5" class="muted">Sem pedidos</td></tr\`}
+    </tbody></table>
+    <h3 style="margin-top:16px">Pedidos de Certificado</h3>
+    <table><thead><tr><th>Aluno</th><th>Status</th><th>Data</th><th></th></tr></thead><tbody>
+      \${certs.length? certs.map((c,i)=>{
+        const st=db.users.students.find(s=>s.id===c.idAluno);
+        return \`<tr><td>\${st?st.nome:c.idAluno}</td><td>\${c.status}</td><td>\${c.data}</td>
+        <td><button class="btn" onclick="setCertStatus(\${i}, 'pronto')">Marcar como pronto</button></td></tr>\`;
+      }).join("") : \`<tr><td colspan="4" class="muted">Sem pedidos</td></tr\`}
+    </tbody></table>
+  </div>\`;
+}
+function approveUnlock(id){
+  const r=db.unlockRequests.find(x=>x.id===id); if(!r) return;
+  r.approved=true; // marca aprovado
+  // remarca lockAfter para o futuro (mais 2 dias) para permitir edição
+  const n=db.notas[r.key]; if(n){ n.lockAfter = now()+TWO_DAYS_MS; save(); alert("Desbloqueado por 48h."); }
+  save(); renderPedidos();
+}
+function setCertStatus(idx, st){
+  db.certificadoPedidos[idx].status=st; save(); renderPedidos();
+}
+
+/*================== PERFIL DOCENTE ==================*/
+function renderLancamentos(){
+  const role=db.auth.current.role; if(role!=="prof" && role!=="admin"){ alert("Acesso restrito."); return; }
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Lançar Notas</h2><span class="right"><button class="btn ghost" onclick="openTab('Plano de Aula')">Plano de Aula</button></span></div>
+    <div class="grid-3">
+      <div><label>ID Estudante</label><input id="lnId"></div>
+      <div><label>Disciplina</label><select id="lnDisc">\${db.disciplinas.map(d=>\`<option value="\${d.id}">\${d.nome}</option>\`).join("")}</select></div>
+      <div><label>Trimestre</label><select id="lnTri"><option>MT1</option><option>MT2</option><option>MT3</option></select></div>
+    </div>
+    <div class="grid-3">
+      <div><label>Nota</label><input id="lnNota" type="number" step="0.1"></div>
+      <div><label>&nbsp;</label><button class="btn" onclick="insertNota()">Lançar/Atualizar</button></div>
+    </div>
+    <div id="lnOut" class="card"></div>
+  </div>\`;
+}
+function insertNota(){
+  const id=$id("lnId").value.trim(), disc=$id("lnDisc").value, tri=$id("lnTri").value, nota=$id("lnNota").value.trim();
+  if(!id||!disc||nota==="") return alert("Preencha ID, disciplina e nota.");
+  const st=db.users.students.find(s=>s.id===id); if(!st) return alert("Estudante não existe.");
+  const key=\`\${id}_\${disc}\`; const g=ensureNota(id,disc);
+  const canEdit = (db.auth.current.role==="admin") || now() < g.lockAfter || (db.unlockRequests.find(r=>r.key===key && r.approved));
+  if(!canEdit){
+    if(confirm("Prazo de 48h expirado. Deseja solicitar desbloqueio à Direção?")){
+      const motivo=prompt("Motivo do pedido:");
+      db.unlockRequests.push({id:uid(), key, profUser:db.auth.current.user, motivo, approved:false});
+      save(); alert("Pedido enviado.");
+    }
+    return;
+  }
+  g[tri]=nota; g.updatedAt=now(); g.lockAfter=g.updatedAt+TWO_DAYS_MS;
+  recalc(id,disc); save();
+  $id("lnOut").innerHTML = \`<div class="badge">Lançado com sucesso</div>\`;
+}
+
+function renderPlano(){
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Plano de Aula / Conteúdo Programático</h2></div>
+    <div class="grid-3">
+      <div><label>Disciplina</label><select id="plDisc">\${db.disciplinas.map(d=>\`<option value="\${d.id}">\${d.nome}</option>\`).join("")}</select></div>
+    </div>
+    <label>Conteúdo</label><textarea id="plTexto"></textarea>
+    <div class="row"><button class="btn" onclick="savePlano()">Salvar</button></div>
+  </div>\`;
+}
+function savePlano(){
+  const id=$id("plDisc").value; const txt=$id("plTexto").value;
+  const d=db.disciplinas.find(x=>x.id===id); if(!d) return;
+  d.plano = txt; save(); alert("Plano atualizado.");
+}
+
+/*================== PERFIL ALUNO ==================*/
+function renderMinhasNotas(){
+  const acc=db.auth.current;
+  const st=db.users.students.find(s=>s.id===acc.idAluno);
+  if(!st){ $("#views").innerHTML="<div class='card'>Aluno não encontrado.</div>"; return; }
+  let html=\`<div class="card"><div class="row"><h2>Minhas Notas</h2><span class="right"><button class="btn ghost" onclick="logout()">Sair</button></span></div>
+    <h3>\${st.nome} <span class="muted">(\${st.id})</span></h3>
+    <table><thead><tr><th>Disciplina</th><th>MT1</th><th>MT2</th><th>MT3</th><th>Média</th><th>Situação</th></tr></thead><tbody>\`;
+  db.disciplinas.forEach(d=>{
+    const g=ensureNota(st.id,d.id);
+    html += \`<tr><td style="text-align:left">\${d.nome}</td><td class="\${noteClass(g.MT1)}">\${g.MT1}</td><td class="\${noteClass(g.MT2)}">\${g.MT2}</td><td class="\${noteClass(g.MT3)}">\${g.MT3}</td><td class="\${noteClass(g.media)}">\${g.media}</td><td>\${g.sit}</td></tr>\`;
+  });
+  html += \`</tbody></table></div>\`;
+  $("#views").innerHTML = html;
+}
+
+function renderMinhasDividas(){
+  const acc=db.auth.current;
+  const st=db.users.students.find(s=>s.id===acc.idAluno);
+  const todosMeses = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  const pagos = db.pagamentos.filter(p=>p.idAluno===st.id).flatMap(p=>p.meses.split(";").map(m=>m.trim()));
+  const falta = todosMeses.filter(m=>!pagos.includes(m));
+  $("#views").innerHTML = \`<div class="card">
+    <h2>Minhas Dívidas</h2>
+    <p>Meses por regularizar:</p>
+    <div>\${falta.length? falta.map(m=>\`<span class="badge">\${m}</span>\`).join(" ") : "<span class='badge'>Sem dívidas</span>"}</div>
+    <div class="card" style="margin-top:12px"><h3>Meus Recibos</h3>
+      <table><thead><tr><th>ID Recibo</th><th>Meses</th><th>Transação</th><th>Data</th></tr></thead><tbody>
+        \${db.pagamentos.filter(p=>p.idAluno===st.id).map(p=>\`<tr><td>\${p.idRec}</td><td>\${p.meses}</td><td>\${p.tid}</td><td>\${p.data}</td></tr>\`).join("")}
+      </tbody></table>
+    </div>
+  </div>\`;
+}
+
+function renderCertAluno(){
+  const acc=db.auth.current; const st=db.users.students.find(s=>s.id===acc.idAluno);
+  const ped = db.certificadoPedidos.find(x=>x.idAluno===st.id);
+  $("#views").innerHTML = \`<div class="card">
+    <h2>Certificados</h2>
+    \${ped? \`<p>Status do meu pedido: <span class="badge">\${ped.status}</span> (em \${ped.data})</p>\` :
+      \`<p class="muted">Sem pedido.</p>\`}
+    <button class="btn" onclick="pedirCert()">Pedir Certificado</button>
+  </div>\`;
+}
+function pedirCert(){
+  const acc=db.auth.current; const id=acc.idAluno;
+  if(db.certificadoPedidos.find(x=>x.idAluno===id)){ alert("Já existe um pedido."); return; }
+  db.certificadoPedidos.push({idAluno:id, status:"pendente", data:new Date().toISOString().slice(0,10)});
+  save(); renderCertAluno();
+}
+
+/*================== CONFIGURAÇÕES (ADMIN) ==================*/
+function renderConfig(){
+  $("#views").innerHTML = \`<div class="card">
+    <div class="row"><h2>Configurações</h2><span class="right"><button class="btn danger" onclick="logout()">Terminar Sessão</button></span></div>
+    <div class="grid-3">
+      <div><label>Nome da Escola</label><input id="cfNome" value="\${db.configs.escola.nome}"></div>
+      <div><label>Logo República (URL)</label><input id="cfLogoRep" value="\${db.configs.escola.logoRepublic||""}"></div>
+      <div><label>Logo Instituição (URL)</label><input id="cfLogoInst" value="\${db.configs.escola.logoInstitution||""}"></div>
+      <div><label>Imagem de Fundo do Login (URL)</label><input id="cfBanner" value="\${db.configs.escola.banner||""}" placeholder="URL de imagem bonita"></div>
+      <div><label>WhatsApp (apenas números)</label><input id="cfWhats" value="\${db.configs.contato.whatsapp||""}"></div>
+      <div><label>E-mail da Instituição</label><input id="cfEmail" value="\${db.configs.contato.email||""}"></div>
+      <div><label>Mínimo para Aprovação</label><input id="cfPass" type="number" step="1" value="\${db.configs.aprovacao.minimo}"></div>
+      <div><label>Ano Académico</label><input id="cfAno" value="\${db.configs.academicYear}"></div>
+    </div>
+    <div class="row"><button class="btn" onclick="saveConfig()">Guardar</button></div>
+  </div>\`;
+}
+function saveConfig(){
+  db.configs.escola.nome = $id("cfNome").value.trim() || db.configs.escola.nome;
+  db.configs.escola.logoRepublic = $id("cfLogoRep").value.trim();
+  db.configs.escola.logoInstitution = $id("cfLogoInst").value.trim();
+  db.configs.escola.banner = $id("cfBanner").value.trim();
+  db.configs.contato.whatsapp = $id("cfWhats").value.trim();
+  db.configs.contato.email = $id("cfEmail").value.trim();
+  db.configs.aprovacao.minimo = parseInt($id("cfPass").value || db.configs.aprovacao.minimo);
+  db.configs.academicYear = $id("cfAno").value.trim() || db.configs.academicYear;
+  save(); paintHeader(); paintLogin(); alert("Configurações atualizadas.");
+}
+
+/*================== ROUTER ==================*/
+function openTab(tab){
+  const role=db.auth.current.role;
+  if(role==="admin"){
+    if(tab==="Dashboard") renderDashboard();
+    if(tab==="Matrículas") renderMatriculas();
+    if(tab==="Disciplinas") renderDisciplinas();
+    if(tab==="Mini Pauta") renderMini();
+    if(tab==="Pauta Geral") renderGeral();
+    if(tab==="Boletim") renderBoletim();
+    if(tab==="Pagamentos") renderPagamentos();
+    if(tab==="Certificados") renderCertificadosAdmin();
+    if(tab==="Histórico") renderHistoricoAdmin();
+    if(tab==="Configurações") renderConfig();
+    if(tab==="Pedidos") renderPedidos();
+  } else if(role==="prof"){
+    if(tab==="Lançar Notas") renderLancamentos();
+    if(tab==="Plano de Aula") renderPlano();
+    if(tab==="Pauta Geral") renderGeral();
+    if(tab==="Boletim") renderBoletim();
+    if(tab==="Pedidos") renderPedidosProf();
+  } else if(role==="aluno"){
+    if(tab==="Minhas Notas") renderMinhasNotas();
+    if(tab==="Minhas Dívidas") renderMinhasDividas();
+    if(tab==="Certificados") renderCertAluno();
+  }
+  setActive(tab);
+}
+
+/* Admin: Certificados e Histórico (simples) */
+function renderCertificadosAdmin(){
+  $("#views").innerHTML = \`<div class="card">
+    <h2>Certificados</h2>
+    <div class="grid-3">
+      <div><label>ID do Estudante</label><input id="ctId"></div>
+      <div><label>Classe</label><select id="ctClasse"><option>6ª</option><option>9ª</option><option>12ª</option></select></div>
+      <div><label>Data</label><input id="ctData" type="date" value="\${new Date().toISOString().slice(0,10)}"></div>
+    </div>
+    <label>Texto do Certificado (editável)</label>
+    <textarea id="ctTexto">Certifica-se que [NOME] (ID [ID]) concluiu a [CLASSE] no ano [ANO], nesta Instituição.</textarea>
+    <div class="row"><button class="btn" onclick="emitirCert()">Emitir e Guardar</button>
+    <button class="btn ghost" onclick="listarCert()">Listar</button></div>
+    <div id="ctOut"></div>
+  </div>\`;
+}
+const certificados=[]; // buffer de visualização (opcional)
+function emitirCert(){
+  const id=$id("ctId").value.trim(); const st=db.users.students.find(s=>s.id===id);
+  if(!st) return alert("Estudante não encontrado.");
+  const classe=$id("ctClasse").value, data=$id("ctData").value;
+  let texto=$id("ctTexto").value;
+  texto=texto.replace("[NOME]", st.nome).replace("[ID]", st.id).replace("[CLASSE]", classe).replace("[ANO]", db.configs.academicYear);
+  certificados.push({id:uid(), idAluno:id, classe, data, texto});
+  save(); verCert(certificados[certificados.length-1].id);
+}
+function listarCert(){
+  $id("ctOut").innerHTML = \`<table><thead><tr><th>ID</th><th>Aluno</th><th>Classe</th><th>Data</th><th></th></tr></thead><tbody>
+    \${certificados.map(c=>{const st=db.users.students.find(s=>s.id===c.idAluno);return \`<tr><td>\${c.id}</td><td>\${st?st.nome:c.idAluno}</td><td>\${c.classe}</td><td>\${c.data}</td>
+    <td><button class="btn ghost" onclick="verCert('\${c.id}')">Ver/Imprimir</button></td></tr>\`}).join("")}
+  </tbody></table>\`;
+}
+function verCert(id){
+  const c=certificados.find(x=>x.id===id); if(!c) return;
+  $id("ctOut").innerHTML = \`<div class="card"><div class="center"><h3>Certificado</h3><div class="muted">\${db.configs.escola.nome} — \${db.configs.academicYear}</div></div>
+    <p style="font-size:18px;line-height:1.7">\${c.texto}</p>
+    <div class="sig-area"><div class="sig"><div class="line">Diretor</div></div><div class="sig"><div class="line">Subdiretor Pedagógico</div></div></div>
+    <div class="row no-print"><button class="btn ghost" onclick="window.print()">Imprimir</button></div></div>\`;
+}
+
+function renderHistoricoAdmin(){
+  $("#views").innerHTML = \`<div class="card"><h2>Histórico</h2><p class="muted">Guardar e consultar registos desde 2027 (simplificado nesta versão).</p></div>\`;
+}
+
+/* Professor: ver pedidos próprios */
+function renderPedidosProf(){
+  const meus = db.unlockRequests.filter(r=>r.profUser===db.auth.current.user);
+  $("#views").innerHTML = \`<div class="card">
+    <h2>Meus Pedidos</h2>
+    <table><thead><tr><th>ID</th><th>Chave</th><th>Status</th></tr></thead><tbody>
+      \${meus.length? meus.map(r=>\`<tr><td>\${r.id}</td><td>\${r.key}</td><td>\${r.approved?'aprovado':'pendente'}</td></tr>\`).join("") : \`<tr><td colspan="3" class="muted">Sem pedidos</td></tr\`}
+    </tbody></table>
+  </div>\`;
+}
+
+/*================== INIT ==================*/
+function seed(){
+  if(!db.auth.users.length) db.auth.users=[{user:"admin",pass:"admin",role:"admin"}];
+  if(!db.disciplinas.length) db.disciplinas=[{id:uid(),nome:"Matemática",plano:"Programa 2025/26"},{id:uid(),nome:"Português",plano:"Leituras e gramática"},{id:uid(),nome:"Física",plano:"Mecânica e ondas"}];
+  if(!db.users.students.length) db.users.students=[{nome:"Ana Silva",id:"ST001",turma:"9ª A"},{nome:"João Pedro",id:"ST002",turma:"9ª A"}];
+  save();
+}
+function init(){
+  seed();
+  paintLogin();
+  // Se sessão existir, reentrar
+  if(db.auth.current){ enterApp(); }
+}
+init();
+
+/*================== NAVIGATION BINDINGS ==================*/
+function openTabBound(tab){
+  openTab(tab);
+}
+
+/*======== EXTRAS (suporte) =========*/
+function hardReset(){
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  alert("Dados locais apagados. A página será recarregada.");
+  location.reload();
+}
+function prefillAdmin(){
+  try{
+    // Garante que o seed rodou antes
+    if(!db.auth.users.length){ seed(); }
+  }catch(e){}
+  const u = document.getElementById("lgUser");
+  const p = document.getElementById("lgPass");
+  if(u) u.value = "admin";
+  if(p) p.value = "admin";
+}
+
+
+/*======== PWA (offline-ready) =========*/
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try { await navigator.serviceWorker.register('./sw.js'); } 
+    catch(e) { console.warn('SW reg failed', e); }
+  });
+}
+
+
+/* Estado de rede */
+function paintNet(){
+  const el = document.getElementById('netBadge');
+  if(!el) return;
+  const on = navigator.onLine;
+  el.innerHTML = 'Estado: <b>' + (on?'online':'off-line') + '</b>';
+}
+window.addEventListener('online', paintNet);
+window.addEventListener('offline', paintNet);
+paintNet();
+
+
+/* ========= FORÇAR ADMIN SEMPRE ========= */
+function ensureAdmin(){
+  try {
+    if(!db || !db.auth || !db.auth.users){ seed(); return; }
+    let hasAdmin = db.auth.users.find(u=>u.user==='admin');
+    if(!hasAdmin){
+      db.auth.users.push({id:1, username:'admin', password:'admin', role:'admin', refId:null});
+      saveDB();
+    }
+  } catch(e){ seed(); }
+}
+ensureAdmin();
+
+
+/* ========= LOGIN RÁPIDO COMO ADMIN ========= */
+function quickAdminLogin(){
+  ensureAdmin();
+  try{
+    const acc = db.auth.users.find(u=>u.user==='admin' && u.pass==='admin'); if(acc){ db.auth.current={user:acc.user, role:acc.role, idAluno:acc.idAluno||null}; save(); enterApp(); }
+    else { alert('Não foi possível logar como admin.'); }
+  }catch(e){ alert('Erro ao tentar logar como admin.'); }
+}
+
+
+/* ========= VERIFICAÇÃO LOCALSTORAGE ========= */
+try{
+  localStorage.setItem('sge_test','1');
+  localStorage.removeItem('sge_test');
+} catch(e){
+  alert('Atenção: o seu navegador não permite salvar dados locais (localStorage).\nO sistema pode não funcionar corretamente.\nAbra no Chrome ou Firefox para usar.');
+}
+
+</script>
+</body>
+</html>
